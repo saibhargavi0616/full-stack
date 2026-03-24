@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Keyboard Event Example</title>
+</head>
+<body>
+
+  <h2>Press any key</h2>
+
+  <script>
+    document.addEventListener("keydown", function(event) {
+      console.log("Key pressed:", event.key);
+      console.log("Key code:", event.code);
+    });
+
+    document.addEventListener("keyup", function(event) {
+      console.log("Key released:", event.key);
+    });
+  </script>
+
+</body>
+</html>

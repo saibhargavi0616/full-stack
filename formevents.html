@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Events Example</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        input, select {
+            margin: 10px 0;
+            padding: 5px;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Form Events Demo</h2>
+
+<form id="myForm">
+
+    Name: <br>
+    <input type="text" id="name"><br>
+
+    Email: <br>
+    <input type="email" id="email"><br>
+
+    Gender: <br>
+    <select id="gender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+    </select><br>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+
+</form>
+
+<p id="message" class="error"></p>
+
+<script>
+const form = document.getElementById("myForm");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const genderSelect = document.getElementById("gender");
+const message = document.getElementById("message");
+
+/* FOCUS */
+nameInput.addEventListener("focus", function() {
+    nameInput.style.backgroundColor = "lightyellow";
+});
+
+/* BLUR */
+nameInput.addEventListener("blur", function() {
+    nameInput.style.backgroundColor = "";
+});
+
+/* INPUT (real-time typing) */
+emailInput.addEventListener("input", function() {
+    console.log("Typing:", emailInput.value);
+});
+
+/* CHANGE (after selection change) */
+genderSelect.addEventListener("change", function() {
+    alert("Selected: " + genderSelect.value);
+});
+
+/* SUBMIT */
+form.addEventListener("submit", function(event) {
+    event.preventDefault(); // prevent page reload
+    
+    if (nameInput.value === "" || emailInput.value === "") {
+        message.textContent = "Please fill all required fields!";
+    } else {
+        message.textContent = "";
+        alert("Form submitted successfully!");
+    }
+});
+
+/* RESET */
+form.addEventListener("reset", function() {
+    message.textContent = "";
+    alert("Form reset!");
+});
+</script>
+
+</body>
+</html>

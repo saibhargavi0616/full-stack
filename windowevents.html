@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Window Events Example</title>
+    <style>
+        body {
+            height: 2000px; /* to enable scroll */
+            font-family: Arial;
+        }
+        #status {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: lightgray;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Window Events Demo</h2>
+<p>Scroll down to see scroll event working.</p>
+
+<div id="status">Status Info</div>
+
+<script>
+const statusBox = document.getElementById("status");
+
+/* DOMContentLoaded */
+window.addEventListener("DOMContentLoaded", function() {
+    console.log("DOM fully loaded and parsed");
+});
+
+/* LOAD */
+window.addEventListener("load", function() {
+    alert("Page fully loaded (including images, CSS, etc.)");
+});
+
+/* RESIZE */
+window.addEventListener("resize", function() {
+    statusBox.innerText = "Width: " + window.innerWidth +
+                          " Height: " + window.innerHeight;
+});
+
+/* SCROLL */
+window.addEventListener("scroll", function() {
+    console.log("Scroll Position:", window.scrollY);
+});
+
+/* BEFORE UNLOAD */
+window.addEventListener("beforeunload", function(event) {
+    event.preventDefault();
+    event.returnValue = ""; // Required for Chrome
+});
+
+/* ONLINE */
+window.addEventListener("online", function() {
+    alert("You are back online!");
+});
+
+/* OFFLINE */
+window.addEventListener("offline", function() {
+    alert("You are offline!");
+});
+</script>
+
+</body>
+</html>

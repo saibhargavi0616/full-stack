@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Combined Mouse Events</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        #box {
+            width: 200px;
+            height: 100px;
+            background: lightblue;
+            line-height: 100px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #drag {
+            width: 100px;
+            height: 100px;
+            background: red;
+            position: absolute;
+            top: 250px;
+            left: 50px;
+            cursor: grab;
+        }
+
+        #area {
+            height: 150px;
+            border: 2px solid black;
+            margin-top: 20px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Combined Mouse Events Example</h2>
+
+<button id="btn">Click / Double Click Me</button>
+
+<div id="box">Hover Over Me</div>
+
+<div id="area">Move mouse here</div>
+
+<div id="drag"></div>
+
+<script>
+const button = document.getElementById("btn");
+const box = document.getElementById("box");
+const area = document.getElementById("area");
+const drag = document.getElementById("drag");
+
+let isDragging = false;
+
+/* CLICK */
+button.addEventListener("click", function() {
+    alert("Button Clicked!");
+});
+
+/* DOUBLE CLICK */
+button.addEventListener("dblclick", function() {
+    alert("Button Double Clicked!");
+});
+
+/* HOVER */
+box.addEventListener("mouseenter", function() {
+    box.style.backgroundColor = "orange";
+});
+
+box.addEventListener("mouseleave", function() {
+    box.style.backgroundColor = "lightblue";
+});
+
+/* MOUSE MOVE TRACKING */
+area.addEventListener("mousemove", function(event) {
+    area.innerText = "X: " + event.clientX + " Y: " + event.clientY;
+});
+
+/* RIGHT CLICK */
+document.addEventListener("contextmenu", function(event) {
+    event.preventDefault();
+    alert("Right click disabled!");
+});
+
+/* DRAGGING */
+drag.addEventListener("mousedown", function() {
+    isDragging = true;
+    drag.style.cursor = "grabbing";
+});
+
+document.addEventListener("mouseup", function() {
+    isDragging = false;
+    drag.style.cursor = "grab";
+});
+
+document.addEventListener("mousemove", function(e) {
+    if (isDragging) {
+        drag.style.left = e.pageX - 50 + "px";
+        drag.style.top = e.pageY - 50 + "px";
+    }
+});
+</script>
+
+</body>
+</html>
